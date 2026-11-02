@@ -69,8 +69,8 @@ int	main(void)
 	printf("\033[0;32mprintf devolvió: %d\n\033[0m", rlen2);
 	printf("\n\n");
 	// Test 11: Locura
-	rlen1 = ft_printf("\033[0;33mTest locura: %%%c%%%s%%%d%%%i%%%u%%%x%%%X%%%% %%%c%%%s%%%d%%%i%%%u%%%x%%\n\033[0m", 'A', "42", 42, 42 ,42 , 42, 42, 'B', "-42", -42, -42 ,-42 ,-42);
-	rlen2 = printf("\033[0;32mtest locura: %%%c%%%s%%%d%%%i%%%u%%%x%%%X%%%% %%%c%%%s%%%d%%%i%%%u%%%x%%\n\033[0m", 'A', "42", 42, 42 ,42 , 42, 42, 'B', "-42", -42, -42 ,-42 ,-42);
+	rlen1 = ft_printf("\033[0;33mTest locura: %%%c%%%s%%%d%%%i%%%u%%%x%%%X%%%% %%%c%%%s%%%d%%%i%%%u%%%x%%\n\033[0m", 'u', "42", 42, 42 ,42 , 42, 42, 'D', "-42", -42, -42 ,-42 ,-42);
+	rlen2 = printf("\033[0;32mtest locura: %%%c%%%s%%%d%%%i%%%u%%%x%%%X%%%% %%%c%%%s%%%d%%%i%%%u%%%x%%\n\033[0m", 'u', "42", 42, 42 ,42 , 42, 42, 'D', "-42", -42, -42 ,-42 ,-42);
 	printf("\033[0;33mft_printf devolvió: %d\n\033[0m", rlen1);
 	printf("\033[0;32mprintf devolvió: %d\n\033[0m", rlen2);
 	printf("\n\n");

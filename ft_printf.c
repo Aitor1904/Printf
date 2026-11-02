@@ -6,7 +6,7 @@
 /*   By: ailopez <ailopez@student.42urduliz.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:06:02 by ailopez           #+#    #+#             */
-/*   Updated: 2026/11/02 15:29:05 by ailopez          ###   ########.fr       */
+/*   Updated: 2026/11/02 16:31:27 by ailopez          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,20 @@
 
 static int	ft_formats(char specifier, va_list vargs)
 {
-	char	jc;
-	char	*js;
-
 	if (specifier == 'c')
-	{
-		jc = va_arg(vargs, int);
-		ft_putchar(jc);
-		return (1);
-	}
+		ft_putchar(va_arg(vargs, int));
 	else if (specifier == 's')
-	{
-		js = va_arg(vargs, char *);
-		return (ft_putstr(js));
-	}
+		return (ft_putstr(va_arg(vargs, char *)));
 	else if (specifier == 'd' || specifier == 'i')
 		return (ft_putnbr_len(va_arg(vargs, int)));
 	else if (specifier == '%')
 		return (ft_putchar('%'));
 	else if (specifier == 'u')
-		return (ft_unsing_udeci(va_arg(vargs, unsigned int)));
+		return (ft_unsing_deci(va_arg(vargs, unsigned int)));
+	else if (specifier == 'x')
+		return (ft_unsig_hexa(va_arg(vargs, unsigned int), "0123456789abcdef"));
+	else if (specifier == 'X')
+		return (ft_unsig_hexa(va_arg(vargs, unsigned int), "0123456789ABCDEF"));
 	return (0);
 }
 
