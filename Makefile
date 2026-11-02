@@ -6,7 +6,7 @@
 #    By: ailopez <ailopez@student.42urduliz.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/22 13:00:58 by ailopez           #+#    #+#              #
-#    Updated: 2026/10/22 13:12:46 by ailopez          ###   ########.fr        #
+#    Updated: 2026/11/02 13:44:20 by ailopez          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,9 +15,11 @@ NAME		= libftprintf.a
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 
-SRCS		= $(wildcard ft_*.c)
-
+SRCS		= ft_printf.c ft_putnbr_len.c ft_putchar.c ft_putstr.c
 OBJS		= $(SRCS:.c=.o)
+
+TEST_SRC = printf_main.c
+TEST_EX = test_printf
 
 AR			= ar rcs
 RM			= rm -f
@@ -30,11 +32,14 @@ $(NAME): $(OBJS)
 %.o: %.c
 	$(CC) $(CFLAGS) -I . -c $< -o $@
 
+test: $(NAME)
+	$(CC) $(CFLAGS) $(TEST_SRC) $(NAME) -o $(TEST_EX)
+
 clean:
 	$(RM) $(OBJS)
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) $(TEST_EX)
 
 re: fclean all
 

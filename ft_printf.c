@@ -6,7 +6,7 @@
 /*   By: ailopez <ailopez@student.42urduliz.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 13:06:02 by ailopez           #+#    #+#             */
-/*   Updated: 2026/10/31 13:31:40 by ailopez          ###   ########.fr       */
+/*   Updated: 2026/11/02 15:29:05 by ailopez          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,30 +16,25 @@ static int	ft_formats(char specifier, va_list vargs)
 {
 	char	jc;
 	char	*js;
-	int		i;
 
 	if (specifier == 'c')
 	{
 		jc = va_arg(vargs, int);
-		write(1, &jc, 1);
+		ft_putchar(jc);
 		return (1);
 	}
 	else if (specifier == 's')
 	{
-		i = 0;
 		js = va_arg(vargs, char *);
-		if (js == NULL)
-			write (1, NULL, 1);
-		else
-		{
-
-		}
-		return (1);
+		return (ft_putstr(js));
 	}
-	else if (specifier == 'd')
-	{
-
-	}
+	else if (specifier == 'd' || specifier == 'i')
+		return (ft_putnbr_len(va_arg(vargs, int)));
+	else if (specifier == '%')
+		return (ft_putchar('%'));
+	else if (specifier == 'u')
+		return (ft_unsing_udeci(va_arg(vargs, unsigned int)));
+	return (0);
 }
 
 int	ft_printf(char const *format, ...)
