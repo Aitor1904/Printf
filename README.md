@@ -1,58 +1,149 @@
+*This project has been created as part of the 42 curriculum by ailopez.*
 
 # ft_printf
 
-## Descripción
+## Description
 
-**ft_printf** es una reimplementación personalizada de la función estándar `printf` de C dentro del currículo de **42**. Su objetivo es formatear y escribir cadenas de caracteres en la salida estándar gestionando un número variable de argumentos (`va_list`), devolviendo el número total de caracteres impresos y respetando las reglas de estilo de la **Norminette** (máximo 25 líneas por función, máximo 4 parámetros, etc.).
+**ft_printf** is a re-implementation of the C standard library function `printf()`. The project is an introduction to **variadic functions** in C (`<stdarg.h>`): how a function can receive an unknown number of arguments and how to walk through them with `va_start`, `va_arg` and `va_end`. It also pushes towards a well-structured, easily extensible code base, since each conversion is handled by its own small function.
 
-Esta implementación soporta los siguientes especificadores de formato obligatorios:
-* `%c`: Imprime un único carácter.
-* `%s`: Imprime una cadena de caracteres (como se define por convención en C).
-* `%d`: Imprime un número decimal (base 10).
-* `%i`: Imprime un entero en base 10.
-* `%u`: Imprime un número decimal (base 10) sin signo.
-* `%x`: Imprime un número hexadecimal (base 16) en minúsculas.
-* `%X`: Imprime un número hexadecimal (base 16) en mayúsculas.
-* `%%`: Imprime el símbolo del porcentaje literal (`%`).
+As with the original `printf()`, `ft_printf()` returns the total number of characters written to standard output. The buffer management of the original `printf()` is intentionally **not** reproduced: output is written directly with `write(2)`.
 
+### Supported conversions
 
-## Instrucciones
+| Specifier | Description                                                   |
+|-----------|---------------------------------------------------------------|
+| `%c`      | A single character                                            |
+| `%s`      | A string (prints `(null)` if the pointer is `NULL`)           |
+| `%p`      | A `void *` pointer in hexadecimal (prints `(nil)` if `NULL`)  |
+| `%d`      | A signed decimal integer (base 10)                            |
+| `%i`      | A signed integer (base 10)                                    |
+| `%u`      | An unsigned decimal integer (base 10)                         |
+| `%x`      | An unsigned integer in lowercase hexadecimal (base 16)        |
+| `%X`      | An unsigned integer in uppercase hexadecimal (base 16)        |
+| `%%`      | A literal percent sign                                        |
+
+### Project structure
+
+```
+.
+├── Makefile
+├── README.md
+├── libftprintf.h        # Prototypes, macros and required includes
+├── ft_printf.c          # ft_printf() main loop, ft_handle_format and ft_formats
+├── ft_putchar.c         # %c and %% character output
+├── ft_putstr.c          # %s string output (and %a test phrase)
+├── ft_putnbr_len.c      # %d and %i signed integers
+├── ft_unsing_deci.c     # %u unsigned decimals
+├── ft_unsig_hexa.c      # %x, %X and 64-bit hexadecimal conversion
+├── ft_print_ptr.c       # %p pointer output (0x... / (nil))
+└── printf_main.c        # Test suite comparing against printf
+```
+
+## Instructions
 
 ### Compilation
 
-Para compilar la librería, utiliza el **Makefile** incluido en el repositorio. Dispones de las siguientes reglas:
+The project is compiled with `cc` and the flags `-Wall -Wextra -Werror`. The library is created with `ar` (never `libtool`) in the root of the repository.
 
 ```bash
-make		# Compila todos los archivos de la librería (genera libftprintf.a)
-make clean	# Elimina los archivos objeto (.o) generados durante la compilación
-make fclean	# Elimina los archivos objeto y la librería compilada (libftprintf.a)
-make re		# Realiza un 'fclean' seguido de un 'make' (recompilación completa)
+make            # builds libftprintf.a
+make clean      # removes the object files
+make fclean     # removes the object files and libftprintf.a
+make re         # fclean + all
 ```
 
-## Funciones
+The Makefile does not relink: running `make` twice does nothing the second time if no file has changed.
 
-### Función principal y formato (`ft_printf.c`)
+### Usage
 
-| Función | Descripción |
-| :--- | :--- |
-| `ft_printf` | Recorre la cadena de formato, gestiona los argumentos variables (`va_list`), maneja `%%` escapados y devuelve el total de caracteres impresos. |
-| `ft_handle_format` | Función auxiliar estática que diferencia entre un `%` escapado y un especificador real para mantener `ft_printf` dentro del límite de 25 líneas de la Norminette. |
-| `ft_formats` | Función auxiliar estática dentro de `ft_printf.c` que distribuye cada especificador (`c`, `s`, `d`, `i`, `u`, `x`, `X`) extrayendo el argumento con `va_arg` y llamando a la función correspondiente. |
+Include the header in your code and link against the library:
 
-### Funciones de salida y conversión
+```c
+#include "ft_printf.h"
 
-| Función | Descripción |
-| :--- | :--- |
-| `ft_putchar` | Escribe un único carácter en la salida estándar y devuelve `1`. |
-| `ft_putstr` | Escribe una cadena de caracteres en la salida estándar y devuelve su longitud. |
-| `ft_putnbr_len` | Imprime números enteros con signo (`%d` e `%i`) y devuelve el número de caracteres escritos. |
-| `ft_unsig_deci` | Imprime números decimales sin signo (`%u`) de tipo `unsigned int` y devuelve la cantidad de dígitos impresos. |
-| `ft_unsig_hexa` | Convierte e imprime de forma recursiva un `unsigned int` en base hexadecimal (`%x` o `%X`) según la cadena de base recibida. |
+int main(void)
+{
+    int len;
 
-## Recursos
+    len = ft_printf("Hello %s! %d + %i = %u\n", "world", 40, 2, 42U);
+    ft_printf("hex: %x / %X, ptr: %p, percent: %%, char: %c\n",
+              255, 255, &len, 'A');
+    ft_printf("printed %d characters\n", len);
+    return (0);
+}
+```
 
-Durante el desarrollo de este proyecto se han utilizado diversas herramientas de consulta y documentación para comprender el comportamiento exacto de cada función y la gestión de argumentos variables:
+```bash
+cc -Wall -Wextra -Werror main.c -L. -lftprintf -o test
+./test
+```
 
-- **Manuales de C (`man`):** Consulta indispensable en la terminal para revisar el comportamiento de `printf`, el manejo de argumentos variables y las llamadas al sistema (por ejemplo, `man 3 printf`, `man 3 stdarg`, `man 2 write`).
-- **Compañeros de 42:** Debate y puesta en común con otros estudiantes del campus para contrastar enfoques, pruebas y estructura del código.
-- **Inteligencia Artificial (IA):** Utilizada como herramienta de apoyo y consulta para depurar errores de compilación y enlace, ajustar la lógica del bucle y estructurar la documentación del proyecto.
+### Testing against the original
+
+Since `ft_printf()` must behave like `printf()`, a simple way to check it is to print the same thing with both functions and compare both the output and the returned value:
+
+```c
+int a = printf("%s|%d|%x|%p\n", "abc", -42, 3735928559u, (void *)0);
+int b = ft_printf("%s|%d|%x|%p\n", "abc", -42, 3735928559u, (void *)0);
+// a and b must be equal and both lines must be identical
+```
+
+## Algorithm and data structure
+
+### Overall approach
+
+`ft_printf()` performs a **single linear pass** over the format string:
+
+1. Initialise the argument list with `va_start`.
+2. Walk the format string character by character.
+3. If the character is `%` and is followed by another character, hand the next character to a dispatcher (`ft_format`), which reads the matching argument with `va_arg` and calls the right printing function. Two characters are consumed (`%` and the specifier).
+4. Otherwise, print the character as it is.
+5. Accumulate the number of bytes written by every call and return the total after `va_end`.
+
+If the format pointer is `NULL`, the function returns `-1`.
+
+### Why a dispatcher with one function per conversion
+
+The mandatory part only requires nine conversions and no flags, width or precision, so a simple `if / else if` chain is the clearest and most readable option. Each branch calls a small, single-purpose function that **returns the number of characters it printed**. This has several benefits:
+
+- The return value of `ft_printf()` is obtained by summing the return values, with no global state and no counter passed by pointer.
+- Every function is short, independent and easy to test, and fits the Norme (function length, number of parameters).
+- Adding a new conversion means writing one function and adding one branch.
+- `%x` and `%X` share a single function, `ft_printhexadecimal()`, which receives the digit set as a parameter (`"0123456789abcdef"` or `"0123456789ABCDEF"`). `%p` reuses it too, simply prefixing `0x`.
+
+### Number printing: recursion instead of buffers
+
+Numbers are printed **recursively**: to print `n` in base `b`, first print `n / b` (if `n >= b`) and then the last digit `n % b`. The digits come out in the right order without reversing anything, and **no memory is allocated** (no `malloc`, no temporary string, no array), so there is nothing to free and no possibility of leaks.
+
+Some details worth noting:
+
+- **`%d` / `%i`**: if the number is negative, `-` is printed and the value is converted to `long` before being negated. This is what makes `INT_MIN` work, since `-INT_MIN` does not fit in an `int`.
+- **`%u`**: reuses the same decimal routine as `%d`, taking an `unsigned int`.
+- **`%x` / `%X`**: take an `unsigned int`, passed to `ft_printhexadecimal()` as an `unsigned long`.
+- **`%p`**: the pointer is cast to `unsigned long` (wide enough to hold an address on 64-bit systems) and printed in lowercase hexadecimal prefixed by `0x`. A `NULL` pointer prints `(nil)`, matching glibc behaviour.
+- **`%s`**: a `NULL` string prints `(null)`, matching glibc behaviour.
+- **`%c`**: the argument is read as `int` (default argument promotion) and written as a single byte.
+
+### Data structures
+
+No custom data structure is needed. The only "structures" involved are:
+
+- `va_list`, to traverse the variable arguments. It is created once in `ft_printf()` and passed to the dispatcher.
+- A plain string holding the digit set for hexadecimal conversions, used as a lookup table (`base[n % 16]`).
+
+This deliberately minimal design follows the subject's requirement of not reimplementing the original buffer management, and keeps the code simple, allocation-free and robust. If bonus features (flags `-0.# +`, width, precision) were added, the natural evolution would be a small parsing step filling a struct of flags before dispatching the conversion.
+
+## Resources
+
+### References
+
+- `man 3 printf` – behaviour of the original function and its conversions.
+- `man 3 stdarg` – `va_start`, `va_arg`, `va_copy` and `va_end`.
+- `42 Network Urduliz` – Peer-to-peer learning.
+
+
+### Use of AI
+
+In line with the project's AI guidelines, all the library code was written by me.
+AI was used only to help structure this `README.md`. I reviewed the result
+and I am able to explain every part of it.

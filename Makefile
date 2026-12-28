@@ -6,7 +6,7 @@
 #    By: ailopez <ailopez@student.42urduliz.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/22 13:00:58 by ailopez           #+#    #+#              #
-#    Updated: 2026/11/02 16:27:34 by ailopez          ###   ########.fr        #
+#    Updated: 2026/12/28 12:36:57 by ailopez          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME		= libftprintf.a
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 
-SRCS		= ft_printf.c ft_putnbr_len.c ft_putchar.c ft_putstr.c ft_unsig_deci.c ft_unsig_hexa.c
+SRCS		= ft_printf.c ft_putnbr_len.c ft_putchar.c ft_putstr.c ft_unsig_deci.c ft_unsig_hexa.c ft_print_ptr.c
 OBJS		= $(SRCS:.c=.o)
 
 TEST_SRC = printf_main.c
